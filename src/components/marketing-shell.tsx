@@ -1,7 +1,7 @@
 import { MarketingHeader } from "./marketing-header";
 import { AppLink } from "@/components/app-link";
-import { ContactLinks, WhatsAppLink } from "./contact-links";
-import { Brand, ThemeToggle } from "./ui";
+import { ContactLinks } from "./contact-links";
+import { Brand } from "./ui";
 import { SiteSearch } from "./marketing-interactions";
 import { SiteNavLink } from "./site-nav-link";
 import { features, guidePages, publicPaths } from "@/lib/marketing-content";
@@ -9,6 +9,7 @@ import { reportSamples } from "@/lib/report-samples";
 import { marketingConfig as config } from "@/lib/marketing-config";
 import "./marketing-refresh.css";
 
+const demoWhatsApp = "https://wa.me/918800567676?text=Namaste%2C%20mujhe%20Lab%20Sarthi%20ka%20demo%20chahiye.";
 type FooterLink = [href: string, label: string];
 const helpLinks: FooterLink[] = [
   ["/pricing", "Pricing"],
@@ -30,7 +31,7 @@ const companyLabels: Record<string, string> = {
 const helpPaths = new Set(helpLinks.map(([href]) => href));
 const footerGroups: { title: string; links: FooterLink[] }[] = [
   {
-    title: "Features",
+    title: "Product",
     links: [
       ["/features", "All features"],
       ...features.map((f): FooterLink => [`/features/${f.slug}`, f.title]),
@@ -43,7 +44,7 @@ const footerGroups: { title: string; links: FooterLink[] }[] = [
       ...reportSamples.map((s): FooterLink => [`/report-formats/${s.slug}-report-format`, s.title]),
     ],
   },
-  { title: "Pricing and help", links: helpLinks },
+  { title: "Resources", links: helpLinks },
   {
     title: "Company",
     // Any public page without a group of its own lands here, so none loses its footer link.
@@ -100,8 +101,8 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
               {config.phone}
             </AppLink>
           )}
-          <WhatsAppLink />
-          <ThemeToggle />
+          <AppLink className="button" href={demoWhatsApp}>WhatsApp</AppLink>
+
           <AppLink href={config.appUrl}>
             Login
           </AppLink>
@@ -116,10 +117,10 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
       <main id="main-content">{children}</main>
       <section className="site-cta">
         <div>
-          <span className="eyebrow">FOUNDING LABS WELCOME</span>
+
           <h2>Make room for a clearer working day.</h2>
           <p>
-            See the workflow with your team and plan your first patient case.
+            Founding labs welcome. See the workflow with your team and plan your first patient case.
           </p>
         </div>
         <AppLink
@@ -129,7 +130,10 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
           Book a demo ↗
         </AppLink>
       </section>
-      <WhatsAppLink floating />
+      <nav className="phone-bar glass" aria-label="Quick contact">
+        <AppLink className="button primary" href={config.appUrl + "/signup"}>Start free trial</AppLink>
+        <AppLink className="button" href={demoWhatsApp}>WhatsApp</AppLink>
+      </nav>
       <footer className="site-footer">
         <div>
           <AppLink
