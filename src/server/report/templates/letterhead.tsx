@@ -1,0 +1,1 @@
+export const letterheadStyles = `.report-heading{border-bottom:1px solid var(--report-accent);padding-bottom:4mm}.lab-name{color:var(--report-accent)}.test-title{border-bottom:1px solid var(--report-accent);padding-bottom:2mm}.patient{border:1px solid #c2d6d8;background:rgba(255,255,255,.94)}thead{background:rgba(238,246,246,.95)}`;

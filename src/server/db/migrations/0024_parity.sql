@@ -1,0 +1,10 @@
+ALTER TABLE patients ADD COLUMN IF NOT EXISTS age_recorded_at timestamptz;
+ALTER TABLE lab_settings ADD COLUMN IF NOT EXISTS allow_single_person_approval boolean NOT NULL DEFAULT false;
+CREATE INDEX IF NOT EXISTS patients_lab_page ON patients(lab_id,created_at DESC,id);
+CREATE INDEX IF NOT EXISTS doctors_lab_page ON doctors(lab_id,name,id);
+CREATE INDEX IF NOT EXISTS cases_lab_page ON cases(lab_id,created_at DESC,id);
+CREATE INDEX IF NOT EXISTS samples_lab_page ON samples(lab_id,created_at,id);
+CREATE INDEX IF NOT EXISTS audit_case_authors ON audit_log(lab_id,entity_id,user_id,action);
+CREATE INDEX IF NOT EXISTS cases_patient_page ON cases(patient_id,created_at DESC,id);
+CREATE INDEX IF NOT EXISTS invoices_patient_number ON invoices(patient_id,number);
+CREATE INDEX IF NOT EXISTS invoices_doctor_number ON invoices(doctor_id,number);

@@ -1,0 +1,1 @@
+export const modernStyles = `.report-heading{border-bottom:3px solid var(--report-accent);padding-bottom:5mm}.lab-name{color:var(--report-accent)}.test-title{border-left:3px solid var(--report-accent);padding-left:3mm}thead{background:#eaf7f5}th{color:var(--report-accent)}.patient{background:#f3f8f8;border:1px solid #d9e7e8}`;

@@ -1,0 +1,12 @@
+SELECT set_config('app.platform','on',true);
+ALTER TABLE resellers ADD COLUMN IF NOT EXISTS buy_slabs jsonb, ADD COLUMN IF NOT EXISTS sell_slabs jsonb;
+ALTER TABLE wallet_ledger ADD COLUMN IF NOT EXISTS reseller_id uuid REFERENCES resellers(id), ADD COLUMN IF NOT EXISTS margin_paise bigint;
+ALTER TABLE wallets DROP CONSTRAINT IF EXISTS wallet_nonnegative;
+ALTER TABLE wallets ADD CONSTRAINT wallet_nonnegative CHECK (owner_type='reseller' OR balance_paise>=0);
+CREATE TABLE IF NOT EXISTS reseller_months(reseller_id uuid REFERENCES resellers(id),month text NOT NULL,reports integer NOT NULL DEFAULT 0,PRIMARY KEY(reseller_id,month));
+ALTER TABLE reseller_months ENABLE ROW LEVEL SECURITY;
+ALTER TABLE reseller_months FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS platform_scope ON reseller_months;
+CREATE POLICY platform_scope ON reseller_months USING(current_setting('app.platform',true)='on') WITH CHECK(current_setting('app.platform',true)='on');
+GRANT SELECT,INSERT,UPDATE ON reseller_months TO app_user;
+INSERT INTO reseller_months(reseller_id,month,reports) SELECT l.reseller_id,i.pricing_month,count(*)::integer FROM invoices i JOIN labs l ON l.id=i.lab_id WHERE l.reseller_id IS NOT NULL AND i.pricing_month IS NOT NULL GROUP BY l.reseller_id,i.pricing_month ON CONFLICT DO NOTHING;

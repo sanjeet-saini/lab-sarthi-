@@ -1,0 +1,21 @@
+STATUS: done
+BRANCH: feature/mobile-price1
+CHANGED: Lab authorization and navigation, lab reactivation, paged workspaces, returning-patient age, approval policy, print footers, legacy import, report revocation visibility, sample labels, favicon and regression tests. New migration `0024_parity.sql`.
+TESTS: `npx tsc --noEmit` and `npm run build` passed. `npx vitest run` passed 415/415 in 56 files, including all three dummy smoke tests. Playwright passed 4/4 across `p1-parity.spec.ts` and `full-flow.spec.ts` with one worker under the shared heavy lock. The phone tests ran at 360 px, imported 1,000 valid rows and verified duplicate handling, search, paging, actual HTTP 403s and Admin reactivation.
+NOT DONE / RISKS: Local verification only. Migration 0024 must run before the updated application serves requests.
+QUESTIONS FOR OWNER: none
+
+| P1 item | Status | Existing behaviour and work in this branch |
+|---|---|---|
+| 1. Forbidden routes | Fixed now | Backend permission errors already carried 403. Lab pages now render the Next.js forbidden page with a dashboard link, and lab APIs distinguish a missing session from a denied role. See `src/server/auth/page-access.ts` and `tests/e2e/p1-parity.spec.ts`. |
+| 2. Role-specific sidebar | Fixed now | Platform navigation already used grants in `src/lib/platform-permissions.ts`. The lab sidebar and settings tabs now use effective lab permissions, including overrides. The parity browser spec exercises all seven built-in roles, including reception with sample access removed and a technician with a changed doctor permission. |
+| 3. Reactivate suspended lab | Fixed now | `src/app/api/admin/route.ts` already forwarded status and `src/server/platform/labs.ts` recorded before/after. Added the Reactivate lab action and a separate permission so default Admin can restore a suspended lab while retaining its existing suspension restriction. Covered in `tests/integration/platform.test.ts`. |
+| 4. Paging and search | Fixed now | `src/server/workspace.ts` filters and pages in SQL, hydrates only the current page and pages patient history independently. Coverage in `tests/integration/workspace.test.ts` includes 5,000 seeded patients, invoices, doctors, workflow cases and individual tubes. |
+| 5. Returning patient age | Fixed now | Every new visit computes age from DOB or elapsed Indian calendar days since the saved age. Earlier visits retain their snapshot. Patient editing accepts years, months and days. See `tests/unit/patient-age.test.ts` and `tests/integration/billing.test.ts`. |
+| 6. Independent approval | Fixed now | Result-entry audits already identified contributors. Approval now checks them under the case lock. The exception defaults off and requires an audited owner change. See `tests/integration/results.test.ts`. |
+| 7. Print footer and note | Fixed now | Existing Classic/Modern preview and report snapshots now include footer lines and a configurable note pill. See `src/server/report/footer.ts`, `tests/integration/settings.test.ts` and the rendered PDF assertions in `tests/integration/report-pages.test.ts`. |
+| 8. Legacy import | Fixed now | Settings imports CSV or the first XLSX worksheet, previews mapped values and row errors, exports errors and supplies sample files. Valid rows are written in batches of 250 in one tenant transaction. Re-runs skip matches and preserve existing rates. An imported catalogue test with no specimen type is labeled “Unspecified”. See `tests/integration/import.test.ts` and `tests/e2e/p1-parity.spec.ts`. |
+| 9a. Revoked badge and label 404 | Fixed now | The badge already existed. Revoked reports now reach it without an active public link. An unknown or malformed sample ID returns 404. Covered by `tests/e2e/full-flow.spec.ts` and `tests/integration/label-route.test.ts`. |
+| 9b. Marketing discovery files | Already done for robots and sitemap. Favicon fixed now. | Existing `src/app/robots.ts`, `src/app/sitemap.ts` and proxy exemptions were retained. Added `public/favicon.ico`. The parity browser spec requests all three with redirects disabled. |
+
+Audit sources were the read-only copies of the brief and gap matrix in the main checkout. Neither document was present in this worktree.

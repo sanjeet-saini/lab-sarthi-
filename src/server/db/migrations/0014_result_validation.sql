@@ -1,0 +1,63 @@
+-- The migration runs in its own transaction. Backfill across tenant RLS policies.
+SELECT set_config('app.platform','on',true);
+ALTER TABLE test_parameters ADD COLUMN IF NOT EXISTS possible_min numeric, ADD COLUMN IF NOT EXISTS possible_max numeric, ADD COLUMN IF NOT EXISTS allow_qualifiers boolean NOT NULL DEFAULT false, ADD COLUMN IF NOT EXISTS options jsonb NOT NULL DEFAULT '[]', ADD COLUMN IF NOT EXISTS validation_initialized boolean NOT NULL DEFAULT false;
+ALTER TABLE results ADD COLUMN IF NOT EXISTS override_reason text;
+UPDATE test_parameters p SET possible_min=v.lo, possible_max=v.hi, allow_qualifiers=true FROM (VALUES
+('Hb','g/dL',1::numeric,25::numeric),
+('RBC count','million/µL',0::numeric,NULL::numeric),
+('Haematocrit','%',0::numeric,100::numeric),
+('MCV','fL',0::numeric,NULL::numeric),
+('MCH','pg',0::numeric,NULL::numeric),
+('MCHC','g/dL',0::numeric,NULL::numeric),
+('WBC count','/µL',100::numeric,500000::numeric),
+('Neutrophils','%',0::numeric,100::numeric),
+('Lymphocytes','%',0::numeric,100::numeric),
+('Monocytes','%',0::numeric,100::numeric),
+('Eosinophils','%',0::numeric,100::numeric),
+('Basophils','%',0::numeric,100::numeric),
+('Platelet count','/µL',1000::numeric,2000000::numeric),
+('ESR','mm/hour',0::numeric,NULL::numeric),
+('Fasting glucose','mg/dL',10::numeric,1500::numeric),
+('Postprandial glucose','mg/dL',10::numeric,1500::numeric),
+('Random glucose','mg/dL',10::numeric,1500::numeric),
+('HbA1c','%',0::numeric,100::numeric),
+('Bilirubin total','mg/dL',0::numeric,50::numeric),
+('Bilirubin direct','mg/dL',0::numeric,50::numeric),
+('ALT','U/L',0::numeric,NULL::numeric),
+('AST','U/L',0::numeric,NULL::numeric),
+('Alkaline phosphatase','U/L',0::numeric,NULL::numeric),
+('Total protein','g/dL',0::numeric,NULL::numeric),
+('Albumin','g/dL',0::numeric,NULL::numeric),
+('Globulin','g/dL',0::numeric,NULL::numeric),
+('Blood urea nitrogen','mg/dL',0::numeric,NULL::numeric),
+('Creatinine','mg/dL',0.1::numeric,30::numeric),
+('Uric acid','mg/dL',0::numeric,NULL::numeric),
+('Total cholesterol','mg/dL',20::numeric,1500::numeric),
+('Triglycerides','mg/dL',0::numeric,NULL::numeric),
+('HDL cholesterol','mg/dL',0::numeric,NULL::numeric),
+('LDL cholesterol','mg/dL',0::numeric,NULL::numeric),
+('Total T3','ng/dL',0::numeric,NULL::numeric),
+('Total T4','µg/dL',0::numeric,NULL::numeric),
+('TSH','µIU/mL',0::numeric,500::numeric),
+('CRP','mg/dL',0::numeric,NULL::numeric),
+('Rheumatoid factor','IU/mL',0::numeric,NULL::numeric),
+('ASO','IU/mL',0::numeric,NULL::numeric),
+('Calcium','mg/dL',0::numeric,NULL::numeric),
+('Sodium','mmol/L',90::numeric,200::numeric),
+('Potassium','mmol/L',1::numeric,12::numeric),
+('Chloride','mmol/L',0::numeric,NULL::numeric),
+('Bicarbonate','mmol/L',0::numeric,NULL::numeric),
+('Vitamin D (25-OH)','ng/mL',0::numeric,NULL::numeric),
+('Vitamin B12','pg/mL',0::numeric,NULL::numeric),
+('Volume','mL',0::numeric,NULL::numeric),
+('Sperm concentration','million/mL',0::numeric,NULL::numeric),
+('Total sperm number','million/ejaculate',0::numeric,NULL::numeric),
+('Progressive motility','%',0::numeric,100::numeric),
+('Total motility','%',0::numeric,100::numeric),
+('Vitality','%',0::numeric,100::numeric),
+('Normal morphology','%',0::numeric,100::numeric)
+) v(name,unit,lo,hi) WHERE NOT p.validation_initialized AND p.kind='numeric' AND p.name=v.name AND p.unit=v.unit;
+UPDATE test_parameters p SET kind='mixed' FROM tests t WHERE p.test_id=t.id AND NOT p.validation_initialized AND p.kind='text' AND (t.code='WIDAL' OR p.name IN ('Microscopy','Comments'));
+UPDATE test_parameters SET options=CASE name WHEN 'HBsAg' THEN '["Reactive","Nonreactive","Indeterminate"]'::jsonb WHEN 'ABO group' THEN '["A","B","AB","O"]'::jsonb WHEN 'Rh D' THEN '["Positive","Negative"]'::jsonb ELSE '["Positive","Negative","Indeterminate"]'::jsonb END WHERE NOT validation_initialized AND kind='text' AND (name IN ('HBsAg','ABO group','Rh D') OR EXISTS (SELECT 1 FROM parameter_ranges r WHERE r.parameter_id=test_parameters.id AND r.text_normal='Negative'));
+UPDATE test_parameters SET validation_initialized=true WHERE NOT validation_initialized;
+ALTER TABLE test_parameters ALTER COLUMN validation_initialized SET DEFAULT true;

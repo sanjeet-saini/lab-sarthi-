@@ -1,0 +1,326 @@
+{
+  "tests": {
+    "CBC": {
+      "en": "Checks the cells that carry oxygen, fight infection and help blood clot.",
+      "hi": "खून की उन कोशिकाओं की जाँच है जो ऑक्सीजन पहुँचाती हैं, संक्रमण से लड़ती हैं और खून जमाने में मदद करती हैं।"
+    },
+    "LFT": {
+      "en": "Checks substances related to the liver.",
+      "hi": "लिवर से जुड़े पदार्थों की जाँच है।"
+    },
+    "KFT": {
+      "en": "Measures waste products that the kidneys help remove.",
+      "hi": "उन अपशिष्ट पदार्थों की जाँच है जिन्हें गुर्दे बाहर निकालते हैं।"
+    },
+    "LIPID": {
+      "en": "Measures different fats in your blood.",
+      "hi": "आपके खून में अलग-अलग तरह की वसा की जाँच है।"
+    },
+    "THYROID": {
+      "en": "Checks hormones related to thyroid activity.",
+      "hi": "थायरॉइड से जुड़े हार्मोन की जाँच है।"
+    },
+    "GLU_F": {
+      "en": "Measures the amount of sugar in your blood.",
+      "hi": "आपके खून में शुगर की मात्रा की जाँच है।"
+    },
+    "GLU_PP": {
+      "en": "Measures the amount of sugar in your blood.",
+      "hi": "आपके खून में शुगर की मात्रा की जाँच है।"
+    },
+    "GLU_R": {
+      "en": "Measures the amount of sugar in your blood.",
+      "hi": "आपके खून में शुगर की मात्रा की जाँच है।"
+    },
+    "HBA1C": {
+      "en": "Reflects average blood sugar over the past few months.",
+      "hi": "पिछले कुछ महीनों की औसत ब्लड शुगर का संकेत देता है।"
+    },
+    "URINE": {
+      "en": "Checks the appearance and contents of urine.",
+      "hi": "पेशाब के रंग और उसमें मौजूद पदार्थों की जाँच है।"
+    },
+    "STOOL": {
+      "en": "Examines a stool sample.",
+      "hi": "मल के नमूने की जाँच है।"
+    },
+    "WIDAL": {
+      "en": "Measures antibodies in the blood.",
+      "hi": "खून में कुछ एंटीबॉडी की जाँच है।"
+    },
+    "BLOOD_GROUP": {
+      "en": "Identifies your blood group and Rh type.",
+      "hi": "आपका ब्लड ग्रुप और आरएच प्रकार बताता है।"
+    },
+    "HBSAG": {
+      "en": "Checks for a surface protein of the hepatitis B virus.",
+      "hi": "हेपेटाइटिस बी वायरस की सतह के एक प्रोटीन की जाँच है।"
+    },
+    "MALARIA": {
+      "en": "Looks for malaria parasites in blood.",
+      "hi": "खून में मलेरिया परजीवी की जाँच है।"
+    },
+    "DENGUE_NS1": {
+      "en": "Looks for a protein from the dengue virus.",
+      "hi": "डेंगू वायरस के एक प्रोटीन की जाँच है।"
+    },
+    "DENGUE_IGG": {
+      "en": "Checks for antibodies related to dengue.",
+      "hi": "डेंगू से जुड़ी एंटीबॉडी की जाँच है।"
+    },
+    "DENGUE_IGM": {
+      "en": "Checks for antibodies related to dengue.",
+      "hi": "डेंगू से जुड़ी एंटीबॉडी की जाँच है।"
+    },
+    "CRP": {
+      "en": "Measures a marker that can change with inflammation.",
+      "hi": "सूजन से जुड़े एक संकेत की जाँच है।"
+    },
+    "ESR": {
+      "en": "Measures a marker that can change with inflammation.",
+      "hi": "सूजन से जुड़े एक संकेत की जाँच है।"
+    },
+    "RA": {
+      "en": "Measures rheumatoid factor, an antibody.",
+      "hi": "रूमेटॉइड फैक्टर नाम की एंटीबॉडी की जाँच है।"
+    },
+    "ASO": {
+      "en": "Measures antibodies made in response to certain bacteria.",
+      "hi": "कुछ बैक्टीरिया के संपर्क के बाद बनने वाली एंटीबॉडी की जाँच है।"
+    },
+    "URIC_ACID": {
+      "en": "Measures uric acid in the blood.",
+      "hi": "खून में यूरिक एसिड की मात्रा की जाँच है।"
+    },
+    "CALCIUM": {
+      "en": "Checks minerals or salts in the blood.",
+      "hi": "खून में खनिज या लवण की मात्रा की जाँच है।"
+    },
+    "ELECTROLYTES": {
+      "en": "Checks minerals or salts in the blood.",
+      "hi": "खून में खनिज या लवण की मात्रा की जाँच है।"
+    },
+    "VIT_D": {
+      "en": "Measures a vitamin level in your blood.",
+      "hi": "आपके खून में विटामिन की मात्रा की जाँच है।"
+    },
+    "VIT_B12": {
+      "en": "Measures a vitamin level in your blood.",
+      "hi": "आपके खून में विटामिन की मात्रा की जाँच है।"
+    },
+    "SEMEN": {
+      "en": "Examines semen and sperm cells.",
+      "hi": "वीर्य और शुक्राणुओं की जाँच है।"
+    },
+    "PSA": {
+      "en": "Measures a protein made by the prostate.",
+      "hi": "प्रोस्टेट ग्रंथि में बनने वाले एक प्रोटीन की जाँच है।"
+    }
+  },
+  "parameters": {
+    "Hb": {
+      "en": "Haemoglobin carries oxygen in your blood.",
+      "hi": "हीमोग्लोबिन खून में ऑक्सीजन पहुँचाता है।"
+    },
+    "RBC count": {
+      "en": "Counts red blood cells.",
+      "hi": "लाल रक्त कोशिकाओं की गिनती है।"
+    },
+    "Haematocrit": {
+      "en": "Measures how much of your blood is made up of red cells.",
+      "hi": "बताता है कि खून का कितना हिस्सा लाल कोशिकाओं का है।"
+    },
+    "MCV": {
+      "en": "Measures the average size of red blood cells.",
+      "hi": "लाल रक्त कोशिकाओं का औसत आकार बताता है।"
+    },
+    "MCH": {
+      "en": "Measures haemoglobin inside red blood cells.",
+      "hi": "लाल रक्त कोशिकाओं में हीमोग्लोबिन की जाँच है।"
+    },
+    "MCHC": {
+      "en": "Measures haemoglobin inside red blood cells.",
+      "hi": "लाल रक्त कोशिकाओं में हीमोग्लोबिन की जाँच है।"
+    },
+    "WBC count": {
+      "en": "Counts infection-fighting white blood cells.",
+      "hi": "संक्रमण से लड़ने वाली सफेद रक्त कोशिकाओं की गिनती है।"
+    },
+    "Neutrophils": {
+      "en": "Measures the share of this type of white blood cell.",
+      "hi": "सफेद रक्त कोशिकाओं में इस प्रकार का हिस्सा बताता है।"
+    },
+    "Lymphocytes": {
+      "en": "Measures the share of this type of white blood cell.",
+      "hi": "सफेद रक्त कोशिकाओं में इस प्रकार का हिस्सा बताता है।"
+    },
+    "Monocytes": {
+      "en": "Measures the share of this type of white blood cell.",
+      "hi": "सफेद रक्त कोशिकाओं में इस प्रकार का हिस्सा बताता है।"
+    },
+    "Eosinophils": {
+      "en": "Measures the share of this type of white blood cell.",
+      "hi": "सफेद रक्त कोशिकाओं में इस प्रकार का हिस्सा बताता है।"
+    },
+    "Basophils": {
+      "en": "Measures the share of this type of white blood cell.",
+      "hi": "सफेद रक्त कोशिकाओं में इस प्रकार का हिस्सा बताता है।"
+    },
+    "Platelet count": {
+      "en": "Counts platelets, which help stop bleeding.",
+      "hi": "खून रोकने में मदद करने वाले प्लेटलेट्स की गिनती है।"
+    },
+    "ALT": {
+      "en": "Measures an enzyme in the blood.",
+      "hi": "खून में एक एंजाइम की मात्रा की जाँच है।"
+    },
+    "AST": {
+      "en": "Measures an enzyme in the blood.",
+      "hi": "खून में एक एंजाइम की मात्रा की जाँच है।"
+    },
+    "Alkaline phosphatase": {
+      "en": "Measures an enzyme in the blood.",
+      "hi": "खून में एक एंजाइम की मात्रा की जाँच है।"
+    },
+    "Albumin": {
+      "en": "Measures protein in your blood.",
+      "hi": "आपके खून में प्रोटीन की मात्रा की जाँच है।"
+    },
+    "Globulin": {
+      "en": "Measures protein in your blood.",
+      "hi": "आपके खून में प्रोटीन की मात्रा की जाँच है।"
+    },
+    "Total protein": {
+      "en": "Measures protein in your blood.",
+      "hi": "आपके खून में प्रोटीन की मात्रा की जाँच है।"
+    },
+    "Bilirubin total": {
+      "en": "Measures a yellow pigment formed when red blood cells break down.",
+      "hi": "लाल रक्त कोशिकाओं के टूटने से बनने वाले पीले पदार्थ की जाँच है।"
+    },
+    "Bilirubin direct": {
+      "en": "Measures a yellow pigment formed when red blood cells break down.",
+      "hi": "लाल रक्त कोशिकाओं के टूटने से बनने वाले पीले पदार्थ की जाँच है।"
+    },
+    "Creatinine": {
+      "en": "Measures a waste product normally cleared by the kidneys.",
+      "hi": "गुर्दों से बाहर निकलने वाले एक अपशिष्ट पदार्थ की जाँच है।"
+    },
+    "Blood urea nitrogen": {
+      "en": "Measures a waste product normally cleared by the kidneys.",
+      "hi": "गुर्दों से बाहर निकलने वाले एक अपशिष्ट पदार्थ की जाँच है।"
+    },
+    "Uric acid": {
+      "en": "Measures a waste product called uric acid.",
+      "hi": "यूरिक एसिड नाम के अपशिष्ट पदार्थ की मात्रा बताता है।"
+    },
+    "HDL cholesterol": {
+      "en": "Measures cholesterol in your blood.",
+      "hi": "खून में कोलेस्ट्रॉल की मात्रा की जाँच है।"
+    },
+    "LDL cholesterol": {
+      "en": "Measures cholesterol in your blood.",
+      "hi": "खून में कोलेस्ट्रॉल की मात्रा की जाँच है।"
+    },
+    "Total cholesterol": {
+      "en": "Measures cholesterol in your blood.",
+      "hi": "खून में कोलेस्ट्रॉल की मात्रा की जाँच है।"
+    },
+    "Triglycerides": {
+      "en": "Measures a type of fat in the blood.",
+      "hi": "खून में एक तरह की वसा की मात्रा बताता है।"
+    },
+    "TSH": {
+      "en": "Measures the hormone that signals the thyroid gland.",
+      "hi": "थायरॉइड को संकेत देने वाले हार्मोन की जाँच है।"
+    },
+    "Total T3": {
+      "en": "Measures a thyroid hormone in your blood.",
+      "hi": "खून में थायरॉइड हार्मोन की मात्रा बताता है।"
+    },
+    "Total T4": {
+      "en": "Measures a thyroid hormone in your blood.",
+      "hi": "खून में थायरॉइड हार्मोन की मात्रा बताता है।"
+    },
+    "Appearance": {
+      "en": "Describes what the sample looks or feels like.",
+      "hi": "नमूने के रंग, रूप या बनावट का विवरण है।"
+    },
+    "Colour": {
+      "en": "Describes what the sample looks or feels like.",
+      "hi": "नमूने के रंग, रूप या बनावट का विवरण है।"
+    },
+    "Consistency": {
+      "en": "Describes what the sample looks or feels like.",
+      "hi": "नमूने के रंग, रूप या बनावट का विवरण है।"
+    },
+    "Protein": {
+      "en": "Looks for this substance in the urine sample.",
+      "hi": "पेशाब में इस पदार्थ की जाँच है।"
+    },
+    "Glucose": {
+      "en": "Looks for this substance in the urine sample.",
+      "hi": "पेशाब में इस पदार्थ की जाँच है।"
+    },
+    "Ketones": {
+      "en": "Looks for this substance in the urine sample.",
+      "hi": "पेशाब में इस पदार्थ की जाँच है।"
+    },
+    "Blood": {
+      "en": "Looks for this substance in the urine sample.",
+      "hi": "पेशाब में इस पदार्थ की जाँच है।"
+    },
+    "Nitrite": {
+      "en": "Looks for this substance in the urine sample.",
+      "hi": "पेशाब में इस पदार्थ की जाँच है।"
+    },
+    "Leukocyte esterase": {
+      "en": "Looks for this substance in the urine sample.",
+      "hi": "पेशाब में इस पदार्थ की जाँच है।"
+    },
+    "Microscopy": {
+      "en": "Examines the sample under a microscope.",
+      "hi": "नमूने को माइक्रोस्कोप से देखा जाता है।"
+    },
+    "Occult blood": {
+      "en": "Checks for traces of blood in stool.",
+      "hi": "मल में छिपे खून की जाँच है।"
+    },
+    "Ova and parasites": {
+      "en": "Looks for parasites or their eggs in stool.",
+      "hi": "मल में परजीवी या उनके अंडों की जाँच है।"
+    },
+    "Volume": {
+      "en": "Measures the amount of semen in the sample.",
+      "hi": "नमूने में वीर्य की मात्रा बताता है।"
+    },
+    "Sperm concentration": {
+      "en": "Counts sperm cells in the sample.",
+      "hi": "नमूने में शुक्राणुओं की गिनती है।"
+    },
+    "Total sperm number": {
+      "en": "Counts sperm cells in the sample.",
+      "hi": "नमूने में शुक्राणुओं की गिनती है।"
+    },
+    "Progressive motility": {
+      "en": "Checks how sperm cells move.",
+      "hi": "शुक्राणुओं की गति की जाँच है।"
+    },
+    "Total motility": {
+      "en": "Checks how sperm cells move.",
+      "hi": "शुक्राणुओं की गति की जाँच है।"
+    },
+    "Vitality": {
+      "en": "Measures the proportion of living sperm cells.",
+      "hi": "जीवित शुक्राणुओं का अनुपात बताता है।"
+    },
+    "Normal morphology": {
+      "en": "Examines the shape of sperm cells.",
+      "hi": "शुक्राणुओं के आकार की जाँच है।"
+    },
+    "Comments": {
+      "en": "Records observations about the sample.",
+      "hi": "नमूने के बारे में लैब की टिप्पणियाँ हैं।"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "lab-sarthi",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["mobile"],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack && node --experimental-strip-types scripts/prune-standalone.ts && node --experimental-strip-types scripts/verify-standalone.ts",
+    "start": "next start",
+    "test": "vitest run",
+    "db:migrate": "node --experimental-strip-types scripts/migrate.ts",
+    "admin:create": "node --experimental-strip-types scripts/create-super-admin.ts"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "drizzle-orm": "latest",
+    "postgres": "latest",
+    "@electric-sql/pglite": "latest",
+    "@node-rs/argon2": "latest",
+    "nodemailer": "latest",
+    "qrcode": "latest",
+    "bwip-js": "latest",
+    "playwright-core": "latest",
+    "zod": "latest",
+    "jose": "latest",
+    "lucide-react": "latest",
+    "csv-parse": "6.1.0",
+    "jszip": "3.10.2",
+    "saxes": "5.0.1"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/nodemailer": "latest",
+    "@types/qrcode": "latest",
+    "vitest": "latest",
+    "@playwright/test": "latest",
+    "drizzle-kit": "latest",
+    "tsx": "latest",
+    "tailwindcss": "latest",
+    "@tailwindcss/postcss": "latest",
+    "pdf-parse": "latest",
+    "exceljs": "4.4.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "labsarthi-whatsapp-worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "pino": "9.6.0",
+    "postgres": "3.4.8"
+  }
+}

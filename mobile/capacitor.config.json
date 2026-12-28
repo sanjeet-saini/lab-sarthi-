@@ -1,0 +1,28 @@
+{
+  "appId": "in.labsarthi.app",
+  "appName": "Lab Sarthi",
+  "webDir": "www",
+  "server": {
+    "url": "https://app.labsarthi.in",
+    "appStartPath": "/dashboard",
+    "errorPath": "index.html",
+    "allowNavigation": [],
+    "cleartext": false
+  },
+  "includePlugins": ["@capacitor/app", "@capacitor/barcode-scanner", "@capacitor/push-notifications", "@capacitor/splash-screen", "@capacitor/status-bar"],
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#075e59",
+      "launchShowDuration": 600
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#075e59"
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "alert"
+      ]
+    }
+  }
+}

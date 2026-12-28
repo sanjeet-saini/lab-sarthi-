@@ -1,0 +1,13 @@
+# Catalogue defaults
+
+Reviewed 17 November 2026. These are editable starting points, not an instrument validation or diagnostic rules. Every lab's pathologist must validate its own method, population, specimen, units, normal limits and critical limits before use. Seed prices are zero until the lab enters its prices. No formula parameters are seeded.
+
+`master-tests.ts` attaches the relevant source URLs to every master test. The main sources are the [NBME adult reference table](https://www.nbme.org/laboratory-values/), [University of Iowa pediatric handbook](https://www.healthcare.uiowa.edu/path_handbook/appendix/heme/pediatric_normals.html), and the University of Washington's [HbA1c](https://dlmp.uw.edu/test-guide/view/A1C) and [vitamin D](https://dlmp.uw.edu/test-guide/view/VITDG2) test guides. Source-specific CRP, RF, ASO and B12 intervals are linked beside those entries.
+
+Age is stored in days. The neonatal Hb interval covers days 0–30 inclusive; subsequent infant bands use integer day boundaries. Year/month-to-day conversions are an explicit implementation approximation, so each lab must review pediatric boundaries. Adult intervals are not silently applied where a pediatric interval is absent. No universal critical limits are invented.
+
+The Widal entry deliberately has descriptive titre fields and asks for a local cut-off. [CDC guidance](https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html) does not recommend Widal for diagnosis because of false positives; a universal normal titre would be misleading. Dengue entries are qualitative and include method/timing caveats, including that a single IgG result does not diagnose acute dengue. Semen entries use the one-sided lower limits listed by the [European Association of Urology](https://uroweb.org/guidelines/sexual-and-reproductive-health-2022/chapter/male-infertility); individual parameters do not diagnose infertility.
+
+Classic report catalogue methods are editable starting values. The chemistry entries draw on the [Mayo Clinic Laboratories metabolic panel](https://www.mayocliniclabs.com/test-catalog/overview/113631) and [liver profile](https://www.mayocliniclabs.com/test-catalog/overview/113633). The thyroid follow-up grid follows the [American Thyroid Association testing guide](https://www.thyroid.org/wp-content/uploads/2026/01/ATA-Thyroid-Function-Tests.pdf). Local assay methods, reference intervals and interpretation text belong to each laboratory.
+
+Text reference descriptions are deliberately not auto-populated as patient results. All observed values must be entered and reviewed by staff.

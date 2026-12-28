@@ -1,0 +1,320 @@
+[
+  {
+    "name": "Hb",
+    "unit": "g/dL",
+    "min": 1,
+    "max": 25
+  },
+  {
+    "name": "RBC count",
+    "unit": "million/µL",
+    "min": 0.3,
+    "max": 10
+  },
+  {
+    "name": "Haematocrit",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "MCV",
+    "unit": "fL",
+    "min": 30,
+    "max": 200
+  },
+  {
+    "name": "MCH",
+    "unit": "pg",
+    "min": 5,
+    "max": 60
+  },
+  {
+    "name": "MCHC",
+    "unit": "g/dL",
+    "min": 15,
+    "max": 50
+  },
+  {
+    "name": "WBC count",
+    "unit": "/µL",
+    "min": 100,
+    "max": 500000
+  },
+  {
+    "name": "Neutrophils",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Lymphocytes",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Monocytes",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Eosinophils",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Basophils",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Platelet count",
+    "unit": "/µL",
+    "min": 1000,
+    "max": 2000000
+  },
+  {
+    "name": "ESR",
+    "unit": "mm/hour",
+    "min": 0,
+    "max": 200
+  },
+  {
+    "name": "Fasting glucose",
+    "unit": "mg/dL",
+    "min": 10,
+    "max": 1500
+  },
+  {
+    "name": "Postprandial glucose",
+    "unit": "mg/dL",
+    "min": 10,
+    "max": 1500
+  },
+  {
+    "name": "Random glucose",
+    "unit": "mg/dL",
+    "min": 10,
+    "max": 1500
+  },
+  {
+    "name": "HbA1c",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Bilirubin total",
+    "unit": "mg/dL",
+    "min": 0,
+    "max": 50
+  },
+  {
+    "name": "Bilirubin direct",
+    "unit": "mg/dL",
+    "min": 0,
+    "max": 50
+  },
+  {
+    "name": "ALT",
+    "unit": "U/L",
+    "min": 0,
+    "max": 10000
+  },
+  {
+    "name": "AST",
+    "unit": "U/L",
+    "min": 0,
+    "max": 10000
+  },
+  {
+    "name": "Alkaline phosphatase",
+    "unit": "U/L",
+    "min": 0,
+    "max": 5000
+  },
+  {
+    "name": "Total protein",
+    "unit": "g/dL",
+    "min": 1,
+    "max": 15
+  },
+  {
+    "name": "Albumin",
+    "unit": "g/dL",
+    "min": 0.5,
+    "max": 8
+  },
+  {
+    "name": "Globulin",
+    "unit": "g/dL",
+    "min": 0,
+    "max": 10
+  },
+  {
+    "name": "Blood urea nitrogen",
+    "unit": "mg/dL",
+    "min": 1,
+    "max": 300
+  },
+  {
+    "name": "Creatinine",
+    "unit": "mg/dL",
+    "min": 0.1,
+    "max": 30
+  },
+  {
+    "name": "Uric acid",
+    "unit": "mg/dL",
+    "min": 0.5,
+    "max": 30
+  },
+  {
+    "name": "Total cholesterol",
+    "unit": "mg/dL",
+    "min": 20,
+    "max": 1500
+  },
+  {
+    "name": "Triglycerides",
+    "unit": "mg/dL",
+    "min": 10,
+    "max": 10000
+  },
+  {
+    "name": "HDL cholesterol",
+    "unit": "mg/dL",
+    "min": 5,
+    "max": 200
+  },
+  {
+    "name": "LDL cholesterol",
+    "unit": "mg/dL",
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "name": "Total T3",
+    "unit": "ng/dL",
+    "min": 10,
+    "max": 1000
+  },
+  {
+    "name": "Total T4",
+    "unit": "µg/dL",
+    "min": 0,
+    "max": 40
+  },
+  {
+    "name": "TSH",
+    "unit": "µIU/mL",
+    "min": 0,
+    "max": 500
+  },
+  {
+    "name": "CRP",
+    "unit": "mg/dL",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Rheumatoid factor",
+    "unit": "IU/mL",
+    "min": 0,
+    "max": 2000
+  },
+  {
+    "name": "ASO",
+    "unit": "IU/mL",
+    "min": 0,
+    "max": 5000
+  },
+  {
+    "name": "Calcium",
+    "unit": "mg/dL",
+    "min": 2,
+    "max": 20
+  },
+  {
+    "name": "Sodium",
+    "unit": "mmol/L",
+    "min": 90,
+    "max": 200
+  },
+  {
+    "name": "Potassium",
+    "unit": "mmol/L",
+    "min": 1,
+    "max": 12
+  },
+  {
+    "name": "Chloride",
+    "unit": "mmol/L",
+    "min": 50,
+    "max": 160
+  },
+  {
+    "name": "Bicarbonate",
+    "unit": "mmol/L",
+    "min": 2,
+    "max": 60
+  },
+  {
+    "name": "Vitamin D (25-OH)",
+    "unit": "ng/mL",
+    "min": 1,
+    "max": 300
+  },
+  {
+    "name": "Vitamin B12",
+    "unit": "pg/mL",
+    "min": 50,
+    "max": 5000
+  },
+  {
+    "name": "Volume",
+    "unit": "mL",
+    "min": 0,
+    "max": 20
+  },
+  {
+    "name": "Sperm concentration",
+    "unit": "million/mL",
+    "min": 0,
+    "max": 1000
+  },
+  {
+    "name": "Total sperm number",
+    "unit": "million/ejaculate",
+    "min": 0,
+    "max": 3000
+  },
+  {
+    "name": "Progressive motility",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Total motility",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Vitality",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "name": "Normal morphology",
+    "unit": "%",
+    "min": 0,
+    "max": 100
+  }
+]

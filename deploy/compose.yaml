@@ -1,0 +1,129 @@
+name: labsarthi
+
+x-application: &application
+  image: labsarthi:local
+  build:
+    context: ..
+    dockerfile: Containerfile
+
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    mem_limit: 1024m
+    environment:
+      POSTGRES_DB: labsarthi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the private environment}
+      TZ: Asia/Kolkata
+    volumes:
+      - labsarthi-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d labsarthi"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    logging:
+      options: { max-size: 10m, max-file: "3" }
+
+  app:
+    <<: *application
+    restart: unless-stopped
+    mem_limit: 1536m
+    depends_on:
+      db: { condition: service_healthy }
+    ports:
+      - 127.0.0.1:4310:3000
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set the app_user DATABASE_URL}
+      APP_URL: ${APP_URL:-https://app.labsarthi.in}
+      MARKETING_HOSTS: ${MARKETING_HOSTS:-labsarthi.in,www.labsarthi.in}
+      LEGACY_HOSTS: ${LEGACY_HOSTS:-}
+      WA_SESSION_KEY: ${WA_SESSION_KEY:?Set a private WhatsApp session key of at least 32 characters}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      CHROMIUM_NO_SANDBOX: ${CHROMIUM_NO_SANDBOX:-true}
+      DATA_DIR: /data
+      TZ: Asia/Kolkata
+    volumes:
+      - labsarthi-data:/data
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 10s
+      start_period: 40s
+      retries: 3
+    stop_grace_period: 30s
+    logging:
+      options: { max-size: 10m, max-file: "3" }
+
+  wa:
+    <<: *application
+    container_name: labsarthi_wa
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      app: { condition: service_healthy }
+    command: [node, scripts/whatsapp-worker.mjs]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set the app_user DATABASE_URL}
+      WA_SESSION_KEY: ${WA_SESSION_KEY:?Set WA_SESSION_KEY}
+      APP_URL: ${APP_URL:-https://app.labsarthi.in}
+      WA_INTERNAL_URL: http://app:3000
+      DATA_DIR: /data
+      NODE_OPTIONS: --max-old-space-size=320
+    volumes:
+      - labsarthi-data:/data
+    logging:
+      options: { max-size: 10m, max-file: "3" }
+
+  migrate:
+    <<: *application
+    profiles: [tools]
+    restart: "no"
+    mem_limit: 512m
+    depends_on:
+      db: { condition: service_healthy }
+    command: [node, --experimental-strip-types, scripts/migrate.ts]
+    environment:
+      MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:?Set the privileged migration URL}
+      APP_DATABASE_PASSWORD: ${APP_DATABASE_PASSWORD:?Set the app_user password}
+
+  backup:
+    image: postgres:16-bookworm
+    profiles: [tools]
+    restart: "no"
+    mem_limit: 256m
+    depends_on:
+      db: { condition: service_healthy }
+    entrypoint: [/bin/sh, /opt/backup.sh]
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: labsarthi
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      BACKUP_DIR: /backups
+      DATA_DIR: /data
+    volumes:
+      - ./backup.sh:/opt/backup.sh:ro
+      - ${BACKUP_HOST_DIR:-./backups}:/backups
+      - labsarthi-data:/data:ro
+
+volumes:
+  labsarthi-pg:
+    name: labsarthi-pg
+  labsarthi-data:
+    name: labsarthi-data

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lab Sarthi</string>
+    <string name="title_activity_main">Lab Sarthi</string>
+    <string name="package_name">in.labsarthi.app</string>
+    <string name="custom_url_scheme">in.labsarthi.app</string>
+</resources>
