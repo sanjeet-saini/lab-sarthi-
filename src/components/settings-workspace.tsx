@@ -290,7 +290,7 @@ export function SettingsWorkspace({
       },
       ...[["letterheadMode","Letterhead"],["footerMode","Footer paper"]].map(([key,label]) => ({
         key, label, kind: "select" as const,
-        options: [{id:"image",name:"Print image"}, {id:"space",name:"Leave space for pre-printed paper"}, {id:"none",name:"None"}],
+        options: [...(key === "letterheadMode" ? [{id:"branded",name:"Lab logo and contact details"}] : []), {id:"image",name:"Print image"}, {id:"space",name:"Leave space for pre-printed paper"}, {id:"none",name:"None"}],
       })),
       {key:"letterheadHeight",label:"Letterhead height (mm)",kind:"number",min:0,max:55},
       {key:"footerHeight",label:"Footer paper height (mm)",kind:"number",min:0,max:55},
@@ -385,7 +385,7 @@ export function SettingsWorkspace({
       summaryLanguage:currentPrint.summaryLanguage??"en",
       departmentPages:String(currentPrint.departmentPages??false),compact:String(currentPrint.compact??true),includeSummary:String(currentPrint.includeSummary??true),
       template: currentPrint.template ?? "classic",
-      letterheadMode: currentPrint.letterheadMode ?? (currentPrint.letterhead ? "image" : "space"),
+      letterheadMode: currentPrint.letterheadMode ?? (currentPrint.letterhead ? "image" : "branded"),
       footerMode: currentPrint.footerMode ?? "none",
       letterheadHeight: String(currentPrint.letterheadHeight ?? 33.5),
       footerHeight: String(currentPrint.footerHeight ?? 8),

@@ -1,6 +1,7 @@
+import { tenantBrand } from "@/lib/tenant-brand";
 export const marketingConfig = {
-  origin: "https://labsarthi.in",
-  appUrl: "https://app.labsarthi.in",
+  origin: tenantBrand.origin || "https://labsarthi.in",
+  appUrl: tenantBrand.origin || "https://app.labsarthi.in",
   get supportEmail() {
     return process.env.PUBLIC_SUPPORT_EMAIL?.trim() || "care@labsarthi.in";
   },

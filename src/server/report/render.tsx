@@ -126,7 +126,7 @@ export async function renderReportHtml(
   const [fonts, letterhead, logo, signatures] = await Promise.all([
     fontCss(),
     imageData(snapshot.lab.id, template === "classic" && options.letterheadMode && options.letterheadMode !== "image" ? null : options.letterhead),
-    imageData(snapshot.lab.id, template === "classic" ? null : options.logo),
+    imageData(snapshot.lab.id, template === "classic" && (options.letterheadMode ?? (options.letterhead ? "image" : "branded")) !== "branded" ? null : options.logo),
     Promise.all(
       snapshot.signatories
         .slice(0, 4)
@@ -170,7 +170,7 @@ export async function renderReportHtml(
       imageData(snapshot.lab.id, options.footerMode === "image" ? options.footerImage : null),
       imageData(snapshot.lab.id, options.accreditationLogo),
     ]);
-    return classicReport(snapshot, {fonts, letterhead, signatures, accreditation, footerImage, qr, barcode, summaryHtml}, e);
+    return classicReport(snapshot, {fonts, letterhead, logo, signatures, accreditation, footerImage, qr, barcode, summaryHtml}, e);
   }
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Report ${e(snapshot.invoice.number)}</title><style>
 ${fonts}:root{--report-accent:${accent}}

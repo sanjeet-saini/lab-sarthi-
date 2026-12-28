@@ -259,12 +259,13 @@ export async function savePrintSettings(
       throw new PublicError("Choose a valid print template");
     patch.template = input.template;
   }
-  for (const field of ["letterheadMode", "footerMode"] as const) {
-    const value = input[field];
-    if (value !== undefined) {
-      if (!["image","space","none"].includes(value)) throw new PublicError("Choose a valid paper option");
-      patch[field] = value;
-    }
+  if (input.letterheadMode !== undefined) {
+    if (!["branded", "image", "space", "none"].includes(input.letterheadMode)) throw new PublicError("Choose a valid paper option");
+    patch.letterheadMode = input.letterheadMode;
+  }
+  if (input.footerMode !== undefined) {
+    if (!["image", "space", "none"].includes(input.footerMode)) throw new PublicError("Choose a valid paper option");
+    patch.footerMode = input.footerMode;
   }
   for (const field of ["letterheadHeight", "footerHeight"] as const) {
     const value = input[field];

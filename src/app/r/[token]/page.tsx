@@ -1,3 +1,4 @@
+import { tenantBrand } from "@/lib/tenant-brand";
 import {languages,overall,blockText,summaryTitle,summaryFooter} from "@/lib/patient-summary";
 import { AppLink } from "@/components/app-link";
 import { notFound } from "next/navigation";
@@ -10,7 +11,7 @@ import {
 import { getPublicReport } from "@/server/report/public";
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Verify your report | Lab Sarthi",
+  title: "Verify your report | " + (tenantBrand.name || "Lab Sarthi"),
   robots: { index: false, follow: false },
 };
 export default async function VerifyReport({

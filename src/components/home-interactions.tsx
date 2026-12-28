@@ -41,7 +41,7 @@ export function SearchableFeatures() {
   return <section className="ls-wrap ls-section"><div className="feature-heading"><h2>The whole lab, working together.</h2>
     <label>Find the part of your day you want to improve<input type="search" placeholder="Try billing or templates" value={query} onChange={e=>setQuery(e.target.value)}/></label></div>
     <div className="ls-grid">{matches.map(f=>{const i=ordered.indexOf(f), Icon=featureIcons[i];return <AppLink key={f.slug} className={i<3 && !term ? "ls-card showcase" : "ls-card compact"} href={"/features/"+f.slug}>
-      {i<3 && !term && <SmallPreview index={i}/>}<span className="ls-icon"><Icon size={22}/></span><h3>{f.title}</h3><p>{f.description}</p>{f.roadmap && <small>Includes Coming soon items</small>}
+      {i<3 && !term && <SmallPreview index={i}/>}<span className="ls-icon"><Icon size={22}/></span><h3>{f.title}</h3><p>{f.description}</p>{f.roadmap && <small>{f.slug === "referral-doctor-commission" ? "Coming soon — commission tracking" : "Includes Coming soon items"}</small>}
     </AppLink>})}</div>{!matches.length && <p role="status">No feature matches that search. Try a shorter word.</p>}
   </section>;
 }

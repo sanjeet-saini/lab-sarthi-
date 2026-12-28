@@ -1,4 +1,5 @@
 "use client";
+import { tenantBrand } from "@/lib/tenant-brand";
 import {useEffect,useState} from "react";
 import {Capacitor} from "@capacitor/core";
 import {MobilePush} from "./mobile-push";
@@ -20,5 +21,5 @@ export function ProfileMenu({name,role,accountCode}:{name:string;role:string;acc
  useEffect(()=>{const installed=()=>setStandalone(Boolean(Capacitor.isNativePlatform() || matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & {standalone?:boolean}).standalone));installed();const done=()=>{setStandalone(true);setHelp("");};window.addEventListener("appinstalled",done);return()=>window.removeEventListener("appinstalled",done);},[]);
  async function install(){if(window.labSarthiInstallPrompt){const event=window.labSarthiInstallPrompt;delete window.labSarthiInstallPrompt;try{await event.prompt();if((await event.userChoice).outcome==="accepted")setStandalone(true);}catch{setHelp("Open the browser menu and choose Install app or Add to Home Screen.");}}
  else setHelp(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1?"In Safari, tap Share, then Add to Home Screen.":"Open the browser menu and choose Install app or Add to Home Screen.");}
- return <details className="mobile-profile" onKeyDown={e=>{if(e.key==="Escape")e.currentTarget.open=false;}}><summary className="user-chip" aria-label="Profile menu"><span className="avatar">{name.slice(0,1)||"L"}</span><span>{name||"My profile"}<small>{role.replaceAll("_"," ")} {accountCode}</small></span></summary><div className="panel profile-options"><AppLink className="button" href="/profile">My profile</AppLink>{!standalone&&<button onClick={install}>Install Lab Sarthi</button>}<MobilePush/>{help&&<p role="status">{help}</p>}</div></details>;
+ return <details className="mobile-profile" onKeyDown={e=>{if(e.key==="Escape")e.currentTarget.open=false;}}><summary className="user-chip" aria-label="Profile menu"><span className="avatar">{name.slice(0,1)||"L"}</span><span>{name||"My profile"}<small>{role.replaceAll("_"," ")} {accountCode}</small></span></summary><div className="panel profile-options"><AppLink className="button" href="/profile">My profile</AppLink>{!standalone&&<button onClick={install}>Install {tenantBrand.name || "Lab Sarthi"}</button>}<MobilePush/>{help&&<p role="status">{help}</p>}</div></details>;
 }

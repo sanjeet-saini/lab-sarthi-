@@ -197,7 +197,7 @@ export type PrintSettings = {
   template?: "modern" | "classic" | "classic-legacy" | "letterhead";
   previousTemplate?: "modern" | "classic-legacy" | "letterhead";
   letterhead?: string;
-  letterheadMode?: "image" | "space" | "none";
+  letterheadMode?: "branded" | "image" | "space" | "none";
   footerMode?: "image" | "space" | "none";
   letterheadHeight?: number;
   footerHeight?: number;

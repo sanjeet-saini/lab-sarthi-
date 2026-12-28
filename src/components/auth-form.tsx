@@ -1,4 +1,5 @@
 "use client";
+import { tenantBrand } from "@/lib/tenant-brand";
 import { normalizeIndianMobile } from "@/lib/phone";
 import { AppLink } from "@/components/app-link";
 import { useEffect, useState } from "react";
@@ -136,7 +137,7 @@ export function AuthForm({
         <section className="login-card">
           <Brand />
           <h1>Log in to your account</h1>
-          {!codeStep && !native && (
+          {!codeStep && !native && !tenantBrand.name && (
             <p className="login-alt login-new">
               New to Lab Sarthi? <AppLink href="/signup">Create account</AppLink>
             </p>

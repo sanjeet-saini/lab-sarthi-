@@ -1,10 +1,12 @@
+import { tenantBrand } from "@/lib/tenant-brand";
 import type { Metadata } from "next";
 import "./globals.css";
 import {MobileStartup} from "@/components/mobile-install";
 import {NativeStartup} from "@/components/native-mobile";
 import { LinkHostProvider } from "@/components/app-link";
 export const metadata: Metadata = {
-  title: "Lab Sarthi | Your lab, in flow",
+  title: tenantBrand.name || "Lab Sarthi | Your lab, in flow",
+  ...(tenantBrand.logo ? {icons:{icon:tenantBrand.logo}} : {}),
   description: "A clear, connected workspace for your pathology lab.",
 };
 export default function RootLayout({

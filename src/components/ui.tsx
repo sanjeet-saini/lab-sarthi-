@@ -1,4 +1,5 @@
 "use client";
+import { tenantBrand } from "@/lib/tenant-brand";
 import { AppLink } from "@/components/app-link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -317,6 +318,12 @@ export function ThemeToggle() {
   );
 }
 export function Brand() {
+  if (tenantBrand.name) return (
+    <span className="brand">
+      {tenantBrand.logo && <img src={tenantBrand.logo} alt="" width={40} height={40} style={{objectFit:"contain"}} />}
+      <span>{tenantBrand.name}</span>
+    </span>
+  );
   return (
     <span className="brand">
       <span className="brand-mark">✚</span>

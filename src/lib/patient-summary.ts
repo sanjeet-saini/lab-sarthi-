@@ -16,7 +16,9 @@ export function parameterTemplate(code:string,name:string):Template {
     what:lookup(definitions.parameters,name) ?? testPurpose(code),
     N:pair(name+" is within the lab’s reference range.",name+" लैब की संदर्भ सीमा में है।"),
     L:pair(name+" is below the lab’s reference range.",name+" लैब की संदर्भ सीमा से कम है।"),
-    H:pair(name+" is above the lab’s reference range.",name+" लैब की संदर्भ सीमा से अधिक है।"),
+    H:code === "GLU_F" && name.toLowerCase() === "fasting glucose"
+      ? pair("Fasting glucose is above this laboratory’s reference range. Persistently high fasting glucose can occur with prediabetes or diabetes. A clinician may repeat the test or check HbA1c to clarify the finding.","खाली पेट शुगर इस लैब की संदर्भ सीमा से अधिक है। बार-बार बढ़ी हुई शुगर प्रीडायबिटीज़ या डायबिटीज़ में दिख सकती है। डॉक्टर पुष्टि के लिए दोबारा जाँच या HbA1c की सलाह दे सकते हैं।")
+      : pair(name+" is above the lab’s reference range.",name+" लैब की संदर्भ सीमा से अधिक है।"),
     CL:pair(name+" is critically low.",name+" का स्तर गंभीर रूप से कम है।"),
     CH:pair(name+" is critically high.",name+" का स्तर गंभीर रूप से अधिक है।")
   };
@@ -46,7 +48,7 @@ export function makeSummary(tests:SummaryTest[],language:Summary["language"]="en
       if(!approved && p.overrideReason){unknown=true;continue;}
       const template=p.summaryTemplate??parameterTemplate(t.code,p.name);
       if(p.flag==="CL"||p.flag==="CH"||p.flag==="H"||p.flag==="L"){
-        findings.push(pair(template.what.en+" "+template[p.flag].en,template.what.hi+" "+template[p.flag].hi));
+        findings.push(t.parameters.length === 1 ? template[p.flag] : pair(template.what.en+" "+template[p.flag].en,template.what.hi+" "+template[p.flag].hi));
         critical ||= p.flag==="CL"||p.flag==="CH";
       } else if(p.kind && p.kind!=="numeric" && ["negative","nonreactive","not seen"].includes(p.reference?.trim().toLowerCase()) && ["positive","reactive","seen","detected"].includes(p.value.trim().toLowerCase())) {
         findings.push(pair(p.name+" differs from the expected finding. Please discuss it with your doctor.",p.name+" का निष्कर्ष अपेक्षित निष्कर्ष से अलग है। अपने डॉक्टर से बात करें।"));

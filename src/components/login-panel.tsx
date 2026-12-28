@@ -1,3 +1,4 @@
+import { tenantBrand } from "@/lib/tenant-brand";
 import { ChevronLeft } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { Brand } from "./ui";
@@ -23,7 +24,7 @@ export function LoginPanel({ contact }: { contact: LoginContact }) {
           <AppLink
             className="login-logo"
             href={contact.website}
-            aria-label="Lab Sarthi website"
+            aria-label={(tenantBrand.name || "Lab Sarthi") + " website"}
           >
             <Brand />
           </AppLink>

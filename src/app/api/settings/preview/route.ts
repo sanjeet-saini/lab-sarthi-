@@ -50,7 +50,7 @@ export async function POST(request:NextRequest){
     if(["modern","classic","classic-legacy","letterhead"].includes(draft.template))print.template=draft.template;
     if(["colour","greyscale","monochrome"].includes(draft.mode))print.mode=draft.mode;
     for(const key of ["letterheadMode","footerMode"] as const)
-      if(["image","space","none"].includes(draft[key])) print[key]=draft[key];
+      if(["image","space","none"].includes(draft[key]) || (key==="letterheadMode" && draft[key]==="branded")) print[key]=draft[key];
     for(const key of ["letterheadHeight","footerHeight"] as const)
       if(key in draft) print[key]=Number(draft[key]);
     if(typeof draft.accreditationNumber==="string") print.accreditationNumber=draft.accreditationNumber.slice(0,120);

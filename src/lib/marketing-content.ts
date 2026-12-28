@@ -51,7 +51,7 @@ export const features: Feature[] = [
       "Link a referring doctor when registering a patient case.",
     ],
     roadmap: [
-      "Coming soon — configurable referral commissions and commission statements.",
+      "Coming soon — referral commission tracking, configurable rates and commission statements.",
     ],
   },
   {
