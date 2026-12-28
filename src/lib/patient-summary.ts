@@ -30,7 +30,7 @@ export function validTemplate(value:unknown):value is Template {
     return typeof text==="string" && !!text.trim() && text.length<=500;
   }));
 }
-export type SummaryParam={name:string;kind?:string;value:string;reference:string;flag:string;overrideReason?:string|null;summaryTemplate?:Template|null};
+export type SummaryParam={name:string;unit?:string;kind?:string;value:string;reference:string;flag:string;overrideReason?:string|null;summaryTemplate?:Template|null};
 export type SummaryTest={name:string;code:string;itemId:string;parameters:SummaryParam[]};
 export type SummaryBlock={id:string;name:string;normal:boolean;critical:boolean;text:Pair};
 export type Summary={language:"both"|Language;blocks:SummaryBlock[]};
@@ -40,6 +40,20 @@ export function overall(s:Summary,lang:Language){
   return lang==="en"?`Tests within range: ${normal}. Tests needing attention or interpretation: ${other}.`:`सीमा में जाँचें: ${normal}। ध्यान या व्याख्या की ज़रूरत वाली जाँचें: ${other}।`;
 }
 export function blockText(b:SummaryBlock,lang:Language){return b.text[lang]+(b.critical?" "+contact[lang]:"");}
+// Only compare plain numeric values with the stored, two-sided lab interval.
+function fastingGlucoseDifference(p: SummaryParam): Pair | undefined {
+  if (p.overrideReason || p.summaryTemplate || p.flag !== "H" || p.unit !== "mg/dL") return;
+  const interval = /^(\d+(?:\.\d+)?)\s*–\s*(\d+(?:\.\d+)?)$/.exec(p.reference.trim());
+  if (!interval || !/^\d+(?:\.\d+)?$/.test(p.value.trim())) return;
+  const upper = Number(interval[2]);
+  const difference = Number(p.value) - upper;
+  if (Number(interval[1]) > upper || !Number.isFinite(difference) || difference <= 0) return;
+  const delta = Number(difference.toPrecision(12));
+  return pair(
+    `Your result is ${p.value} mg/dL, ${delta} mg/dL above the lab’s upper reference limit of ${upper} mg/dL.`,
+    `आपका परिणाम ${p.value} mg/dL है। यह लैब की ऊपरी संदर्भ सीमा ${upper} mg/dL से ${delta} mg/dL अधिक है।`,
+  );
+}
 export function makeSummary(tests:SummaryTest[],language:Summary["language"]="en",approved=false):Summary {
   const blocks=tests.map(t=>{
     const normalNotes:Pair[]=[];
@@ -48,6 +62,10 @@ export function makeSummary(tests:SummaryTest[],language:Summary["language"]="en
       if(!approved && p.overrideReason){unknown=true;continue;}
       const template=p.summaryTemplate??parameterTemplate(t.code,p.name);
       if(p.flag==="CL"||p.flag==="CH"||p.flag==="H"||p.flag==="L"){
+        if (t.code === "GLU_F" && p.name.toLowerCase() === "fasting glucose") {
+          const comparison = fastingGlucoseDifference(p);
+          if (comparison) findings.push(comparison);
+        }
         findings.push(t.parameters.length === 1 ? template[p.flag] : pair(template.what.en+" "+template[p.flag].en,template.what.hi+" "+template[p.flag].hi));
         critical ||= p.flag==="CL"||p.flag==="CH";
       } else if(p.kind && p.kind!=="numeric" && ["negative","nonreactive","not seen"].includes(p.reference?.trim().toLowerCase()) && ["positive","reactive","seen","detected"].includes(p.value.trim().toLowerCase())) {
