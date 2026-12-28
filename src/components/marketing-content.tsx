@@ -299,8 +299,15 @@ export function ReportPreview({
     <figure className={`sample-report ${compact ? "sample-compact" : ""}`}>
       <figcaption>Sample format: values are illustrative</figcaption>
       <div className="sample-letterhead">
-        <strong>Lab Sarthi</strong>
-        <span>Report layout preview</span>
+        <div className="report-identity">
+          <span className="report-mark" aria-hidden="true">✚</span>
+          <div><strong>Lab Sarthi</strong><span>Report layout preview</span></div>
+        </div>
+        <address className="report-contact">
+          <b>Lab Sarthi contact</b>
+          <span>{marketingConfig.address}</span>
+          <span>{[marketingConfig.phone, marketingConfig.supportEmail].filter(Boolean).join(" · ")}</span>
+        </address>
       </div>
       <div className="sample-patient">
         <span>Patient — Illustrative adult</span>
