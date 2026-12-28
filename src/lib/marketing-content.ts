@@ -36,6 +36,7 @@ export const features: Feature[] = [
       "Bring collection requests closer to your lab’s daily workflow.",
     available: [
       "Follow specimens through the in-lab collection queue and print accession labels.",
+      "A dedicated white-label workspace can use the lab’s name, logo and own domain.",
     ],
     roadmap: [
       "Coming soon — a public website for each laboratory.",
