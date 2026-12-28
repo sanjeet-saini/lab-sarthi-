@@ -84,14 +84,17 @@ export function PageIntro({
   title,
   description,
   action,
+  pricing = false,
 }: {
+  pricing?: boolean;
   action?: { label: string; href: string };
   eyebrow: string;
   title: string;
   description: string;
 }) {
   return (
-    <header className={action ? "site-intro product-page-intro" : "site-intro"}>
+    <header className={pricing ? "site-intro pricing-intro" : action ? "site-intro product-page-intro" : "site-intro"}>
+      {pricing && <div className="ls-orbs" aria-hidden="true"><i/><i/><i/></div>}
       <span className="eyebrow">{eyebrow}</span>
       <h1>{title}</h1>
       <p>{description}</p>
@@ -141,8 +144,8 @@ export function PricingContent({
 }) {
   const exampleCount = 2500;
   return (
-    <>
-      <PageIntro
+    <div className="pricing-page">
+      <PageIntro pricing
         action={{ label: "Estimate monthly cost", href: "#estimate" }}
         eyebrow="REPORT-BASED WALLET PRICING"
         title="Pricing by report volume."
@@ -281,7 +284,7 @@ export function PricingContent({
         </ul>
       </section>
       <FaqList />
-    </>
+    </div>
   );
 }
 
@@ -416,6 +419,7 @@ export function ContentPage({ path }: { path: string }) {
   return (
     <>
       <PageIntro
+        pricing={path === "/pricing/custom"}
         action={path === "/features" ? { label: "Explore features", href: "#feature-list" } : path === "/demo" ? { label: "Request a walkthrough", href: "#demo-request" } : undefined}
         eyebrow={sample ? "REPORT FORMAT LIBRARY" : "LAB SARTHI"}
         title={meta.title}
@@ -539,7 +543,7 @@ export function ContentPage({ path }: { path: string }) {
       )}
       {path === "/faq" && <FaqList />}
       {path === "/pricing/custom" && (
-        <section className="site-section site-split">
+        <section className="site-section site-split custom-quote">
           <div>
             <h2>Let us work through the numbers.</h2>
             <p>

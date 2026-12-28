@@ -27,6 +27,17 @@ export function PricingCalculator({ slabs }: { slabs: PricingSlab[] }) {
         onChange={(event) => setValue(event.target.value)}
         aria-describedby="calculator-help"
       />
+      <input
+        className="pricing-volume-slider"
+        type="range"
+        aria-label="Reports per month slider"
+        aria-describedby="calculator-help"
+        min={0}
+        max={Math.max(5000, valid ? reports : 0)}
+        step={1}
+        value={valid ? reports : 0}
+        onChange={(event) => setValue(event.target.value)}
+      />
       <p id="calculator-help">
         Estimate assumes all cases have a bill total above ₹0 and the published
         default slabs apply.
