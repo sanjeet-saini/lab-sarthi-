@@ -7,6 +7,17 @@ const publicRoutes = new Set([
 ]);
 export function proxy(request: NextRequest) {
   const publicPath = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  // A dedicated lab instance has its own database and uses staff invitations.
+  if (process.env.NEXT_PUBLIC_LAB_NAME) {
+    if (publicPath === "/signup" || publicPath === "/api/signup")
+      return new NextResponse(null, { status: 404 });
+    if (publicPath === "/offline.html")
+      return NextResponse.rewrite(new URL("/tenant-offline", request.url));
+    const logo = process.env.NEXT_PUBLIC_LAB_LOGO;
+    if (logo && /^\/[a-zA-Z0-9_/-]+\.png$/.test(logo) && publicPath !== logo &&
+        /^\/mobile-icons\/(?:icon-192|icon-512|maskable-512|apple-touch-icon)\.png$/.test(publicPath))
+      return NextResponse.rewrite(new URL(logo, request.url));
+  }
   const knownPublicRoute = publicRoutes.has(publicPath);
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
   const legacy = (process.env.LEGACY_HOSTS ?? "")
