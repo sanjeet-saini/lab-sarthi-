@@ -30,6 +30,7 @@ export function ReportFormatFinder({ formats }: { formats: FormatEntry[] }) {
             <input type="search" value={query} placeholder="Try MCV or creatinine" onChange={(e) => setQuery(e.target.value)} />
           </span>
         </label>
+        {query && <button type="button" onClick={e=>{setQuery("");e.currentTarget.parentElement?.querySelector("input")?.focus()}}>Clear search</button>}
         <div className="rs-chips" role="group" aria-label="Filter by specimen">
           {["", ...specimens].map((value) => (
             <button type="button" key={value || "all"} aria-pressed={specimen === value} onClick={() => setSpecimen(value)}>
@@ -41,7 +42,7 @@ export function ReportFormatFinder({ formats }: { formats: FormatEntry[] }) {
       <p className="rs-count" role="status">
         {matches.length === formats.length ? `${formats.length} formats` : `${matches.length} of ${formats.length} formats`}
       </p>
-      <ul className="rs-formats">
+      <ul className="rs-formats" key={query+"|"+specimen}>
         {matches.map((f) => {
           // A search for a parameter further down the report should show that parameter.
           const hit = words.length ? f.parameters.filter((p) => words.some((w) => p.toLowerCase().includes(w))) : [];

@@ -3301,3 +3301,6 @@ body:has(.captcha-note) .grecaptcha-badge {
   .lead-details { grid-template-columns: minmax(0,1fr); }
   .lead-inbox .toolbar { display: grid; grid-template-columns: minmax(0,1fr); }
 }
+
+.app-shell .sidebar nav a:focus-visible,.app-shell .button:focus-visible{outline:3px solid var(--accent,#16877d);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.app-shell .sidebar nav a,.app-shell .button{transition:background-color .16s,color .16s,box-shadow .16s}.app-shell .page-heading{animation:workspace-heading-in .2s ease-out}@keyframes workspace-heading-in{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}}

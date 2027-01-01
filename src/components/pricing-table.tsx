@@ -1,7 +1,7 @@
 import type { PricingSlab } from "@/lib/pricing";
 import { formatINR } from "@/lib/money";
 
-export function SlabTable({ slabs }: { slabs: PricingSlab[] }) {
+export function SlabTable({ slabs,reports }: { slabs: PricingSlab[]; reports?:number }) {
   return (
     <div className="slab-table">
       <table>
@@ -14,7 +14,7 @@ export function SlabTable({ slabs }: { slabs: PricingSlab[] }) {
         </thead>
         <tbody>
           {slabs.map((slab) => (
-            <tr key={slab.from}>
+            <tr key={slab.from} className={reports && reports>=slab.from && reports<=(slab.to??Infinity)?"slab-current":undefined}>
               <td>
                 <strong>{slab.name ?? "Custom"}</strong>
                 <br />

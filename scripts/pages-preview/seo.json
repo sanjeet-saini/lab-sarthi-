@@ -1,0 +1,236 @@
+[
+  {
+    "path": "/",
+    "title": "Pathology lab software for a clearer working day | Lab Sarthi",
+    "description": "Connect patient registration, billing, samples, results and signed reports with Lab Sarthi. Every feature included with monthly report-volume pricing. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/"
+  },
+  {
+    "path": "/pricing",
+    "title": "Monthly volume pricing per report | Lab Sarthi",
+    "description": "See Lab Sarthi’s marginal report-volume slabs, calculate monthly charges and understand wallet credit, GST and refunds. Every available feature is included. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/pricing"
+  },
+  {
+    "path": "/pricing/custom",
+    "title": "Custom pricing for your laboratory | Lab Sarthi",
+    "description": "Tell us about your branches, expected report volume and requirements for a lab-specific pricing agreement. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/pricing/custom"
+  },
+  {
+    "path": "/features",
+    "title": "Features for your laboratory’s working day | Lab Sarthi",
+    "description": "Explore Lab Sarthi’s registration, collection, results, review, reporting and staff workflows, with roadmap items clearly marked. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features"
+  },
+  {
+    "path": "/features/patient-registration-billing",
+    "title": "Patient registration & billing | Lab Sarthi",
+    "description": "Give reception a connected starting point for each patient visit. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/patient-registration-billing"
+  },
+  {
+    "path": "/features/sample-collection",
+    "title": "Sample collection | Lab Sarthi",
+    "description": "Keep pending specimens visible from registration through collection. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/sample-collection"
+  },
+  {
+    "path": "/features/lab-website-home-collection",
+    "title": "Lab website & home collection | Lab Sarthi",
+    "description": "Bring collection requests closer to your lab’s daily workflow. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/lab-website-home-collection"
+  },
+  {
+    "path": "/features/referral-doctor-commission",
+    "title": "Referral doctors & commissions | Lab Sarthi",
+    "description": "Maintain referring-doctor records alongside patient visits. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/referral-doctor-commission"
+  },
+  {
+    "path": "/features/lab-workflow-outsourcing",
+    "title": "Workflow & outsourcing | Lab Sarthi",
+    "description": "See the next step for each patient case in one work queue. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/lab-workflow-outsourcing"
+  },
+  {
+    "path": "/features/lab-result-entry-review",
+    "title": "Result entry & review | Lab Sarthi",
+    "description": "Put an accountable review step between result entry and delivery. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/lab-result-entry-review"
+  },
+  {
+    "path": "/features/pathology-report-templates",
+    "title": "Pathology report templates | Lab Sarthi",
+    "description": "Carry your laboratory’s identity into every approved report. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/pathology-report-templates"
+  },
+  {
+    "path": "/features/lab-test-catalog",
+    "title": "Lab test catalogue | Lab Sarthi",
+    "description": "Keep your tests, prices and reporting parameters in one place. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/lab-test-catalog"
+  },
+  {
+    "path": "/features/lab-analytics-expenses",
+    "title": "Lab analytics & expenses | Lab Sarthi",
+    "description": "Start with a clear view of current work and daily collections. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/lab-analytics-expenses"
+  },
+  {
+    "path": "/features/lab-staff-permissions",
+    "title": "Lab staff & permissions | Lab Sarthi",
+    "description": "Give each person the access their work requires. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/features/lab-staff-permissions"
+  },
+  {
+    "path": "/report-formats",
+    "title": "Sample pathology report formats | Lab Sarthi",
+    "description": "Explore twelve illustrative report layouts with units and adult reference information for common laboratory investigations. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats"
+  },
+  {
+    "path": "/resources",
+    "title": "Resources for a connected laboratory | Lab Sarthi",
+    "description": "Practical guides to choosing pathology software and supporting traceable laboratory practices. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/resources"
+  },
+  {
+    "path": "/best-pathology-software-india",
+    "title": "Choosing pathology software in India | Lab Sarthi",
+    "description": "A practical checklist for evaluating laboratory software, from registration and reports to costs and data handling. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/best-pathology-software-india"
+  },
+  {
+    "path": "/nabl-compliant-lab-software-india",
+    "title": "Software that supports NABL-style lab practices | Lab Sarthi",
+    "description": "Understand how software can support traceability, review and document practices in an Indian laboratory. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/nabl-compliant-lab-software-india"
+  },
+  {
+    "path": "/locations",
+    "title": "Available across India | Lab Sarthi",
+    "description": "Lab Sarthi welcomes pathology laboratories across India. Arrange an online demo from your city. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/locations"
+  },
+  {
+    "path": "/faq",
+    "title": "Frequently asked questions | Lab Sarthi",
+    "description": "Answers about report pricing, wallet credit, cancellations, setup and the features available in Lab Sarthi. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/faq"
+  },
+  {
+    "path": "/about",
+    "title": "Built around the working day of a lab | Lab Sarthi",
+    "description": "Tech Guru IT Solutions builds Lab Sarthi for Indian pathology laboratories. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/about"
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy policy | Lab Sarthi",
+    "description": "How Lab Sarthi handles website enquiries and laboratory workspace information. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/privacy"
+  },
+  {
+    "path": "/terms",
+    "title": "Terms of use | Lab Sarthi",
+    "description": "Service terms for using Lab Sarthi and its prepaid report wallet. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/terms"
+  },
+  {
+    "path": "/refund-policy",
+    "title": "Refund policy | Lab Sarthi",
+    "description": "Understand case-charge refunds, wallet credit and top-up enquiries. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/refund-policy"
+  },
+  {
+    "path": "/security",
+    "title": "Security and responsible access | Lab Sarthi",
+    "description": "Lab Sarthi’s workspace separation, access controls and report-sharing practices. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/security"
+  },
+  {
+    "path": "/contact",
+    "title": "Contact Lab Sarthi | Lab Sarthi",
+    "description": "Tell the Lab Sarthi team about your laboratory and get help with setup, pricing or starting free. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/contact"
+  },
+  {
+    "path": "/demo",
+    "title": "Book a Lab Sarthi demo | Lab Sarthi",
+    "description": "Request a guided walkthrough of Lab Sarthi’s patient, sample, billing and reporting workflow. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/demo"
+  },
+  {
+    "path": "/report-formats/cbc-report-format",
+    "title": "Complete blood count (CBC) report format | Lab Sarthi",
+    "description": "View an illustrative Complete blood count (CBC) report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/cbc-report-format"
+  },
+  {
+    "path": "/report-formats/haemoglobin-report-format",
+    "title": "Haemoglobin report format | Lab Sarthi",
+    "description": "View an illustrative Haemoglobin report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/haemoglobin-report-format"
+  },
+  {
+    "path": "/report-formats/platelet-count-report-format",
+    "title": "Platelet count report format | Lab Sarthi",
+    "description": "View an illustrative Platelet count report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/platelet-count-report-format"
+  },
+  {
+    "path": "/report-formats/fasting-blood-sugar-report-format",
+    "title": "Fasting blood sugar report format | Lab Sarthi",
+    "description": "View an illustrative Fasting blood sugar report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/fasting-blood-sugar-report-format"
+  },
+  {
+    "path": "/report-formats/lipid-profile-report-format",
+    "title": "Lipid profile report format | Lab Sarthi",
+    "description": "View an illustrative Lipid profile report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/lipid-profile-report-format"
+  },
+  {
+    "path": "/report-formats/lft-report-format",
+    "title": "Liver function test (LFT) report format | Lab Sarthi",
+    "description": "View an illustrative Liver function test (LFT) report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/lft-report-format"
+  },
+  {
+    "path": "/report-formats/thyroid-profile-report-format",
+    "title": "Thyroid profile (TFT) report format | Lab Sarthi",
+    "description": "View an illustrative Thyroid profile (TFT) report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/thyroid-profile-report-format"
+  },
+  {
+    "path": "/report-formats/vitamin-b12-report-format",
+    "title": "Vitamin B12 report format | Lab Sarthi",
+    "description": "View an illustrative Vitamin B12 report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/vitamin-b12-report-format"
+  },
+  {
+    "path": "/report-formats/psa-report-format",
+    "title": "Prostate-specific antigen (PSA) report format | Lab Sarthi",
+    "description": "View an illustrative Prostate-specific antigen (PSA) report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/psa-report-format"
+  },
+  {
+    "path": "/report-formats/urine-routine-report-format",
+    "title": "Urine routine report format | Lab Sarthi",
+    "description": "View an illustrative Urine routine report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/urine-routine-report-format"
+  },
+  {
+    "path": "/report-formats/widal-report-format",
+    "title": "Widal agglutination report format | Lab Sarthi",
+    "description": "View an illustrative Widal agglutination report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/widal-report-format"
+  },
+  {
+    "path": "/report-formats/hbsag-report-format",
+    "title": "Hepatitis B surface antigen (HBsAg) report format | Lab Sarthi",
+    "description": "View an illustrative Hepatitis B surface antigen (HBsAg) report layout with units and adult reference information. Values are illustrative. Pricing starts at ₹1 per report.",
+    "canonical": "https://labsarthi.in/report-formats/hbsag-report-format"
+  }
+]

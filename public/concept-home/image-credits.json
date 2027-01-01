@@ -1,0 +1,17 @@
+{
+  "media": "Original generated editorial photography for the LabSarthi homepage",
+  "scenes": [
+    {
+      "stage": "collect",
+      "prompt": "Create an original editorial photograph for a premium Indian pathology reporting software homepage. Wide 4:3 landscape, tightly composed for a right-hand hero image panel. A young South Asian woman laboratory technician with dark hair tied back, white coat over navy scrubs and blue nitrile gloves, at work rather than posing, attentively inspecting one sealed lavender-capped sample tube at eye level in the upper middle of the frame. A row of specimen tubes and a clean white bench in the foreground, soft blue glass and daylight in the background. Warm realistic skin, natural hands, lifelike unbranded lab equipment, crisp focus on her face and tube, shallow depth of field, a rich navy and cool blue editorial colour grade. Let the bottom quarter fall into darker out-of-focus bench shadows so white HTML captions can later sit there. No floating UI, no embedded words, no logos, no readable labels or patient information, no watermark."
+    },
+    {
+      "stage": "review",
+      "prompt": "Photorealistic editorial image for the review stage of an Indian pathology lab software product tour. Landscape 4:3. A middle-aged South Asian male pathologist in a white coat and glasses, seated in profile at a well-lit results desk, carefully comparing a printed sheet with a computer monitor. The angle keeps all actual writing out of focus; no legible patient information and no brands. A modern quiet lab with blue glass, neutral white surfaces, soft daylight. Dignified candid moment, natural human hands, premium high-contrast photographic detail and subtle navy shadows along the very bottom for a future caption. No logos, words, graphics or watermark."
+    },
+    {
+      "stage": "release",
+      "prompt": "Premium realistic editorial photograph of a diagnostic laboratory reception handoff in India, landscape 4:3. Close-up of a receptionist in blue scrubs sliding a clean white document folder containing the corner of a printed report across a pale stone counter to the patient's hand. The report has only faint unfocused lines, no legible patient details. The hands and folder are in sharp focus across the upper middle of the frame; a softly blurred cobalt-blue and white reception area beyond, late-morning side light, warm natural skin tones. Dark navy edge of the counter along the bottom for a future HTML caption. Calm, convincing documentary image. No text, logo, graphic elements or watermark."
+    }
+  ]
+}

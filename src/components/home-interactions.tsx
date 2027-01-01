@@ -48,11 +48,12 @@ export function SearchableFeatures() {
 const amount=(paise:bigint)=>formatINR(paise).replace(/\.00$/,"");
 export function VolumeSlider({ slabs, signup }: {slabs:PricingSlab[]; signup:string}) {
   const [volume,setVolume]=useState(1200);
-  return <div className="ls-slider"><div className="volume-head"><label htmlFor="monthly-volume">Reports this month<strong>{volume.toLocaleString("en-IN")}</strong></label>
-    <div aria-live="polite">Your month<output>{amount(monthlyCostPaise(volume,slabs))}</output></div></div>
+  const [yearly,setYearly]=useState(false);
+  return <div className="ls-slider"><div className="estimate-toggle" role="group" aria-label="Estimate period">{["Monthly","Yearly"].map((name,i)=><button key={name} type="button" aria-pressed={yearly===Boolean(i)} onClick={()=>setYearly(Boolean(i))}>{name}</button>)}</div><div className="volume-head"><label htmlFor="monthly-volume">Reports this month<strong>{volume.toLocaleString("en-IN")}</strong></label>
+    <div aria-live="polite">{yearly?"Yearly estimate":"Your month"}<output className="flip-price" key={String(yearly)}>{amount(monthlyCostPaise(volume,slabs)*(yearly?12n:1n))}</output></div></div>
     <input id="monthly-volume" type="range" min="50" max="5000" step="50" value={volume} onChange={e=>setVolume(Number(e.target.value))}/>
     {slabs.map(s=>{const count=Math.max(0,Math.min(volume,s.to ?? volume)-s.from+1);return <div className="volume-row" key={s.from} data-active={count>0}>
       <span><b>{s.name}</b><br/>{s.from.toLocaleString("en-IN")}{s.to ? " – "+s.to.toLocaleString("en-IN") : "+"}</span><span>{formatINR(BigInt(s.ratePaise))} each</span><b>{amount(BigInt(count)*BigInt(s.ratePaise))}</b></div>})}
-    <p>Report charges only. GST of 18% applies on wallet top-ups.</p><AppLink className="button primary" href={signup}>Start free trial</AppLink>
+    <p>{yearly && "Estimate assumes the same report volume each month for 12 months. Slab breakdown is monthly. "}Report charges only. GST of 18% applies on wallet top-ups.</p><AppLink className="button primary" href={signup}>Start free trial</AppLink>
   </div>;
 }

@@ -1,4 +1,4 @@
-import { MarketingShell } from "@/components/marketing-shell";
+import { MarketingFrame } from "@/components/marketing-frame";
 import { JsonLd } from "@/components/marketing-content";
 import { marketingConfig } from "@/lib/marketing-config";
 export default function MarketingLayout({
@@ -7,7 +7,7 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <MarketingShell>
+    <MarketingFrame>
       <JsonLd
         value={{
           "@context": "https://schema.org",
@@ -24,6 +24,6 @@ export default function MarketingLayout({
         }}
       />
       {children}
-    </MarketingShell>
+    </MarketingFrame>
   );
 }

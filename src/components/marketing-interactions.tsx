@@ -49,13 +49,22 @@ export function EnquiryForm({
 }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const finish = () => { setDone(true); setTimeout(() => setDone(false), 2600); };
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
     if (!normalizeIndianMobile(String(values.phone))) {
+      form.querySelector<HTMLInputElement>('[name="phone"]')?.focus();
       setStatus("Enter a valid Indian mobile number, such as +91 9876543210.");
       return;
+    }
+    if(process.env.NEXT_PUBLIC_FRONTEND_PREVIEW==="true"){
+      setStatus("");setBusy(true);
+      await new Promise((ready) => setTimeout(ready, 700));
+      setBusy(false);finish();
+      setStatus("Preview complete. No enquiry was sent.");return;
     }
     setBusy(true);
     setStatus("");
@@ -71,6 +80,7 @@ export function EnquiryForm({
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Please try again.");
       form.reset();
+      finish();
       setStatus("Thank you. Your enquiry is with our team.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Please try again.");
@@ -79,7 +89,8 @@ export function EnquiryForm({
     }
   }
   return (
-    <form className="site-form panel" onSubmit={submit}>
+    <form aria-busy={busy} className="site-form panel" onSubmit={submit}>
+      {process.env.NEXT_PUBLIC_FRONTEND_PREVIEW==="true" && <p className="site-form-wide">Preview form. You can try the fields here. No enquiry will be sent.</p>}
       <label>
         Your name
         <input
@@ -202,11 +213,13 @@ export function EnquiryForm({
         </AppLink>
         .
       </p>
-      <button className="primary" disabled={busy} type="submit">
-        {busy ? "Sending…" : demo ? "Request a demo" : "Send enquiry"}
+      <button className="primary send" data-state={busy ? "busy" : done ? "done" : "idle"} disabled={busy || done} type="submit">
+        <svg className="send-busy" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 1-8 8"/></svg>
+        <svg className="send-done" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4.2 4.2L16 6"/></svg>
+        {busy ? "Sending…" : done ? (process.env.NEXT_PUBLIC_FRONTEND_PREVIEW === "true" ? "Preview complete" : "Request received") : demo ? "Request a demo" : "Send enquiry"}
       </button>
-      <p className="site-form-wide" role="status">
-        {status}
+      <p className="site-form-wide" role="status" aria-atomic="true">
+        {status.startsWith("Thank you.") && <span aria-hidden="true">✓ </span>}{status}
       </p>
     </form>
   );

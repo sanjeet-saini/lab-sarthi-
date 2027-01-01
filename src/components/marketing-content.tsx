@@ -1,4 +1,6 @@
-import { PublicHome } from "./public-home";
+import {AboutPage} from "./about-page";
+import {FeatureHub,FeatureArticle} from "./feature-book";
+import { ConceptHome } from "./concept-home/concept-home";
 import { AppLink } from "@/components/app-link";
 import { ContactLinks, WhatsAppLink } from "./contact-links";
 import {
@@ -18,8 +20,9 @@ import { reportSamples, type ReportSample } from "@/lib/report-samples";
 import { marketingConfig } from "@/lib/marketing-config";
 import { formatINR } from "@/lib/money";
 import { monthlyCostPaise, type PricingSlab } from "@/lib/pricing";
-import { SlabTable } from "./pricing-table";
+
 import { PricingCalculator } from "./pricing-calculator";
+import { TestNames } from "./kit-parts";
 import { EnquiryForm, SiteSearch } from "./marketing-interactions";
 import { GuidePage, ResourcesPage } from "./resources-page";
 
@@ -55,17 +58,8 @@ export function SoftwareJsonLd({ slabs }: { slabs: PricingSlab[] }) {
     />
   );
 }
-export function FaqList() {
-  return (
-    <section className="site-section site-faq">
-      <h2>Questions from the lab desk</h2>
-      {faqs.map((faq) => (
-        <details key={faq.question}>
-          <summary>{faq.question}</summary>
-          <p>{faq.answer}</p>
-        </details>
-      ))}
-      <JsonLd
+function FaqSchema() { return (
+<JsonLd
         value={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -76,7 +70,6 @@ export function FaqList() {
           })),
         }}
       />
-    </section>
   );
 }
 export function PageIntro({
@@ -85,15 +78,17 @@ export function PageIntro({
   description,
   action,
   pricing = false,
+  photo,
 }: {
   pricing?: boolean;
+  photo?: string;
   action?: { label: string; href: string };
   eyebrow: string;
   title: string;
   description: string;
 }) {
   return (
-    <header className={pricing ? "site-intro pricing-intro" : action ? "site-intro product-page-intro" : "site-intro"}>
+    <header data-banner={photo} className={pricing ? "site-intro pricing-intro" : action ? "site-intro product-page-intro" : "site-intro"}>
       {pricing && <div className="ls-orbs" aria-hidden="true"><i/><i/><i/></div>}
       <span className="eyebrow">{eyebrow}</span>
       <h1>{title}</h1>
@@ -131,7 +126,7 @@ export function HomeContent({
   return (
     <>
       <SoftwareJsonLd slabs={slabs} />
-      <PublicHome slabs={slabs} trialCreditPaise={trialCreditPaise} report={<ReportPreview sample={reportSamples[0]} compact />} faq={<FaqList />} />
+      <ConceptHome />
     </>
   );
 }
@@ -178,9 +173,9 @@ export function PricingContent({
               <p>All features included</p>
               <AppLink
                 className="button primary"
-                href={marketingConfig.appUrl + "/signup"}
+                href={process.env.NEXT_PUBLIC_FRONTEND_PREVIEW==="true"?"/demo":marketingConfig.appUrl + "/signup"}
               >
-                Start free trial
+                {process.env.NEXT_PUBLIC_FRONTEND_PREVIEW==="true"?"Book a demo":"Start free trial"}
               </AppLink>
             </article>
           ))}
@@ -203,8 +198,8 @@ export function PricingContent({
           </article>
         </div>
       </section>
+      
       <section id="estimate" className="site-section site-split pricing-estimate">
-        <SlabTable slabs={slabs} />
         <PricingCalculator slabs={slabs} />
       </section>
       <section className="site-section site-tinted">
@@ -283,7 +278,7 @@ export function PricingContent({
           </li>
         </ul>
       </section>
-      <FaqList />
+      <FaqSchema />
     </div>
   );
 }
@@ -300,7 +295,7 @@ export function ReportPreview({
       <figcaption>Sample format: values are illustrative</figcaption>
       <div className="sample-letterhead">
         <div className="report-identity">
-          <span className="report-mark" aria-hidden="true">✚</span>
+          <img className="report-mark" width="44" height="44" alt="Lab Sarthi" src={(process.env.NEXT_PUBLIC_FRONTEND_PREVIEW==="true"?"./preview-assets/concept-home/":"/concept-home/")+"991a6ef6ed27.png"}/>
           <div><strong>Lab Sarthi</strong><span>Report layout preview</span></div>
         </div>
         <address className="report-contact">
@@ -312,7 +307,7 @@ export function ReportPreview({
       <div className="sample-patient">
         <span>Patient — Illustrative adult</span>
         <span>Specimen — {sample.specimen}</span>
-        <span>Case — SAMPLE</span>
+        <span>Case — {compact || sample.slug==="cbc" ? "LS–02416" : "SAMPLE"}</span>
       </div>
       <h3>{sample.title}</h3>
       <table>
@@ -325,7 +320,7 @@ export function ReportPreview({
           </tr>
         </thead>
         <tbody>
-          {sample.rows.map(([name, result, unit, reference]) => (
+          {(compact ? sample.rows.slice(0,3) : sample.rows).map(([name, result, unit, reference]) => (
             <tr key={name}>
               <th scope="row">{name}</th>
               <td>{result}</td>
@@ -420,37 +415,22 @@ export function ContentPage({ path }: { path: string }) {
   const article = [...guidePages, ...informationPages].find(
     (p) => p.path === path,
   );
+  if (path === "/about") return <AboutPage/>;
+  if (path === "/features") return <FeatureHub/>;
+  if (feature) return <FeatureArticle feature={feature}/>;
   if (path === "/resources") return <ResourcesPage />;
   const guide = guidePages.find((p) => p.path === path);
   if (guide) return <GuidePage guide={guide} />;
   return (
     <>
       <PageIntro
+        photo={path.startsWith("/report-formats") ? "reports" : path === "/faq" ? "contact" : path.slice(1)}
         pricing={path === "/pricing/custom"}
         action={path === "/features" ? { label: "Explore features", href: "#feature-list" } : path === "/demo" ? { label: "Request a walkthrough", href: "#demo-request" } : undefined}
         eyebrow={sample ? "REPORT FORMAT LIBRARY" : "LAB SARTHI"}
         title={meta.title}
         description={meta.description}
       />
-      {feature && (
-        <section className="site-section site-article">
-          <h2>In the current release</h2>
-          {feature.available.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-          {feature.roadmap && (
-            <>
-              <h2>Coming soon</h2>
-              {feature.roadmap.map((text) => (
-                <p key={text}>{text}</p>
-              ))}
-            </>
-          )}
-          <AppLink className="button" href="/features">
-            Explore all features ↗
-          </AppLink>
-        </section>
-      )}
       {sample && (
         <section className="site-section">
           <ReportPreview sample={sample} />
@@ -492,11 +472,7 @@ export function ContentPage({ path }: { path: string }) {
           )}
         </article>
       )}
-      {path === "/features" && (
-        <section id="feature-list" className="site-section feature-directory">
-          <FeatureGrid />
-        </section>
-      )}
+      {path === "/report-formats" && <TestNames names={reportSamples.map((s) => s.title)} />}
       {path === "/report-formats" && (
         <section className="site-section">
           <SiteSearch
@@ -548,7 +524,7 @@ export function ContentPage({ path }: { path: string }) {
           </div>
         </section>
       )}
-      {path === "/faq" && <FaqList />}
+      {path === "/faq" && <FaqSchema />}
       {path === "/pricing/custom" && (
         <section className="site-section site-split custom-quote">
           <div>
@@ -557,14 +533,15 @@ export function ContentPage({ path }: { path: string }) {
               Share your branches and monthly volume. Every feature stays
               included; agreed custom rates are applied by our team.
             </p>
+            <p>Start with the published slabs to estimate your monthly charges before requesting a custom rate.</p><AppLink href="/pricing#estimate">Calculate my monthly cost ↗</AppLink>
             <ContactLinks />
           </div>
           <EnquiryForm custom />
         </section>
       )}
       {(path === "/contact" || path === "/demo") && (
-        <section className="site-section site-split">
-          <div>
+        <section className="site-section site-split enquiry-layout">
+          <div className="enquiry-aside">
             <h2>
               {path === "/demo"
                 ? "Walk through a real lab workflow."
@@ -579,7 +556,7 @@ export function ContentPage({ path }: { path: string }) {
             </ul>}
             <ContactLinks />
           </div>
-          {path === "/demo" ? <div id="demo-request"><h2>Request your demo</h2><EnquiryForm demo /></div> : <EnquiryForm />}
+          <div className="enquiry-sheet" id={path === "/demo" ? "demo-request" : "contact-request"}><h2>{path === "/demo" ? "Request your demo" : "Send us a message"}</h2><EnquiryForm demo={path === "/demo"} /></div>
         </section>
       )}
     </>
